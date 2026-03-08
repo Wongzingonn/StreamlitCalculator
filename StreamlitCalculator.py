@@ -5,8 +5,22 @@ st.number_input("Enter another number", key="num2")
 
 st.selectbox("Choose an operation", ["+", "-", "*", "/"], key="operation")
 
-st.button("Calculate", on_click=lambda: st.session_state.update(result=eval(f"{st.session_state.num1} {st.session_state.operation} {st.session_state.num2}")))
+if st.button("Calculate"):
+    if st.session_state.operation == "+":
+        result = st.session_state.num1 + st.session_state.num2
+    elif st.session_state.operation == "-":
+        result = st.session_state.num1 - st.session_state.num2
+    elif st.session_state.operation == "*":
+        result = st.session_state.num1 * st.session_state.num2
+    elif st.session_state.operation == "/":
+        if st.session_state.num2 != 0:
+            result = st.session_state.num1 / st.session_state.num2
+        else:
+            result = "Undefined (division by zero)"
+    else:
+        result = "Invalid operation"
 
-# Displays an st.error() message if the user tries to divide by zero.
+    st.write(f"Result: {result}")
+
 if st.session_state.operation == "/" and st.session_state.num2 == 0:
     st.error("Error: Division by zero is not allowed.")
